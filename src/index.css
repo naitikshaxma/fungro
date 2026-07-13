@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+    scroll-padding-top: 85px;
+  }
+
+  body {
+    @apply font-body bg-white text-slate-900 selection:bg-brand-primary/20 selection:text-brand-primary;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* GPU Acceleration for marquee elements */
+.animate-marquee {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full border border-slate-950 hover:bg-brand-primary;
+}
+
+/* Glassmorphism Classes */
+.glass-panel-dark {
+  backdrop-filter: blur(12px) saturate(180%);
+  background-color: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  backdrop-filter: blur(12px) saturate(180%);
+  background-color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Custom Utilities */
+.text-gradient-green {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-brand-secondary to-teal-500;
+}
+
+.text-gradient-dark {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-950 via-slate-800 to-slate-900;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
